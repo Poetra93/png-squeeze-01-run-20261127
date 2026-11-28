@@ -426,8 +426,14 @@ function compressImage(rgba, width, height) {
   };
   for (const rep of representations(rgba, width, height)) {
     // Palette forms: unfiltered, adaptive, and brute force (the screen the
-    // kit's scale uses for them). Channel forms get the full set.
-    const strategies = rep.palette ? ['mincost', 'brute', 0] : ['mincost', 'pairs', 'brute', 0, 2, 4];
+    // kit's scale uses for them). Channel forms get adaptive, brute force
+    // (grey/RGBA only: on rich RGB images brute force loses to fixed
+    // filters, measured on the practice set) and fixed filters.
+    const strategies = rep.palette
+      ? ['mincost', 'brute', 0]
+      : rep.colourType === 2
+        ? ['mincost', 'pairs', 0, 2, 4]
+        : ['mincost', 'pairs', 'brute', 0, 2, 4];
     for (const strategy of strategies) {
       const raw = strategy === 'brute'
         ? buildBrute(rep.samples, width, height, rep.bpp)

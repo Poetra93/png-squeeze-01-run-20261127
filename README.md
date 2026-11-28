@@ -58,4 +58,4 @@ reference ≈ 770,000), 8/8 instances exact.
 | i007 | 60,890 | 702 |
 | i008 | 24,900 | 714 |
 
-Runtime on the practice set is ~31 s on one CPU, inside the 60 s wall.
+Runtime on the practice set is ~27 s on one CPU, inside the 60 s wall.
